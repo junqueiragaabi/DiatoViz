@@ -48,7 +48,7 @@ element_diatom_code <- S7::new_class(
                          color = NULL,
                          angle = 0,
                          size = 0.5) {
-    S7::new_object(
+    obj <- S7::new_object(
       ggpath::element_path(
         alpha = alpha,
         colour = colour,
@@ -59,19 +59,91 @@ element_diatom_code <- S7::new_class(
         size = size
       )
     )
+    add_legacy_classes(obj)
   }
 )
 
-# Translate the labels (diatom codes) to local paths and let ggpath's
-# element_path method do the actual drawing.
-S7::method(element_grob, element_diatom_code) <- function(element, label = "", ...) {
+# ggplot2 gives its elements the old S3 classes "element_text" and "element"
+# and relies on them when combining theme elements (combine_elements() checks
+# subclasses with inherits()). Since R 4.6, subclasses from other packages no
+# longer get them, so a child such as theme_minimal()'s axis.text.x.bottom
+# would replace element_diatom_code() with a plain element_text and the
+# silhouettes would disappear. Put the classes back where ggplot2 has them.
+add_legacy_classes <- function(obj) {
+  cls <- class(obj)
+  out <- character()
+  for (cl in cls) {
+    out <- c(out, cl)
+    if (cl %in% c("ggplot2::element_text", "ggplot2::element")) {
+      out <- c(out, sub("^ggplot2::", "", cl))
+    }
+  }
+  class(obj) <- unique(out)
+  obj
+}
+
+# Translate the labels (diatom codes) to silhouettes and draw them.
+# We don't call ggpath's element_path method: it searches the call stack for
+# "tag" to detect plot tags, and changes the image size whenever any calling
+# function contains "tag" (e.g. while rendering with pkgdown), which can make
+# the silhouettes disappear.
+S7::method(element_grob, element_diatom_code) <- function(element, label = "",
+                                                          x = NULL, y = NULL,
+                                                          ...) {
   if (is.null(label)) return(ggplot2::zeroGrob())
 
   diatom_code <- clean_diatom_code(as.character(label), keep_non_matches = FALSE)
+  path <- shape_from_diatom(diatom_code)
 
-  element_grob(
-    S7::convert(element, ggpath::element_path),
-    label = shape_from_diatom(diatom_code),
-    ...
+  n <- length(path)
+  hjust <- element@hjust
+  vjust <- element@vjust
+  if (is.null(x)) x <- rep(hjust, n)
+  if (is.null(y)) y <- rep(vjust, n)
+  x <- as.numeric(x)
+  y <- as.numeric(y)
+
+  grobs <- lapply(seq_len(n), function(i) {
+    if (is.na(path[i])) return(grid::nullGrob())
+    grid::rasterGrob(
+      read_silhouette(path[i], alpha = element@alpha, colour = element@colour),
+      vp = grid::viewport(
+        x = grid::unit(x[i], "npc"),
+        y = grid::unit(y[i], "npc"),
+        width = grid::unit(1, "npc"),
+        height = grid::unit(1, "npc"),
+        angle = element@angle
+      ),
+      just = c(hjust, vjust),
+      name = paste0("diatoviz.grob.", i)
+    )
+  })
+
+  grid::gTree(
+    children = do.call(grid::gList, grobs),
+    size = element@image_size,
+    cl = "diatoviz_element"
   )
 }
+
+# read a silhouette and apply alpha and colour ("b/w" for black and white)
+read_silhouette <- function(path, alpha = 1, colour = NA) {
+  img <- magick::image_read(path)
+  if (length(alpha) == 1 && !is.na(alpha) && alpha < 1) {
+    img <- magick::image_fx(img, expression = paste0(alpha, "*a"), channel = "alpha")
+  }
+  if (length(colour) == 1 && !is.na(colour)) {
+    img <- if (colour == "b/w") {
+      magick::image_quantize(img, colorspace = "gray")
+    } else {
+      magick::image_colorize(img, opacity = 100, color = colour)
+    }
+  }
+  img
+}
+
+#' @exportS3Method grid::grobHeight
+grobHeight.diatoviz_element <- function(x, ...) x$size
+
+#' @exportS3Method grid::grobWidth
+grobWidth.diatoviz_element <- function(x, ...) x$size

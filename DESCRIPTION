@@ -19,6 +19,8 @@ Imports:
     cli (>= 3.0.0),
     ggpath (>= 1.1.0),
     ggplot2 (>= 4.0.0),
+    grid,
+    magick (>= 2.7.3),
     S7 (>= 0.2.0),
     utils
 Suggests:
