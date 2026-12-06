@@ -110,3 +110,9 @@ Bioinformatics 15:218.
 - [`valid_diatom_code()`](https://junqueiragaabi.github.io/DiatoViz/reference/valid_diatom_code.md)
   : Output Valid Diatom Codes
 
+# Articles
+
+### All vignettes
+
+- [Get Started with
+  DiatoViz](https://junqueiragaabi.github.io/DiatoViz/articles/DiatoViz.md):

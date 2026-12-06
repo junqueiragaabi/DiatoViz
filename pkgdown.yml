@@ -1,8 +1,9 @@
 pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
-articles: {}
-last_built: 2026-12-06T15:48Z
+articles:
+  articles/DiatoViz: DiatoViz.html
+last_built: 2026-12-06T16:02Z
 urls:
   reference: https://junqueiragaabi.github.io/DiatoViz/reference
   article: https://junqueiragaabi.github.io/DiatoViz/articles
