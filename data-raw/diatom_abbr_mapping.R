@@ -1,20 +1,20 @@
-## code to prepare `build_internal_data` dataset goes here
+## code to prepare `diatom_code_abbr_mapping` goes here
+## Run from the package root.
 
-#DIATOM ------------------------------------------------------------------
+load("data/diatom_species.rda")
 
-# data(diatom_species)
-#
-# diatom_code_abbr_mapping <-
-#    tibble::tibble(
-#      alt = diatom_species$code,
-#      code = diatom_species$code
-#    ) %>%
-#    dplyr::filter(code != "") %>%
-#    dplyr::arrange(code) %>%
-#    tibble::deframe()
-#
-# Write Data --------------------------------------------------------------
+with_code <- diatom_species[diatom_species$code != "", ]
 
-# usethis::use_data(diatom_code_abbr_mapping, overwrite = TRUE)
+# every code needs a silhouette in inst/
+stopifnot(all(file.exists(file.path("inst", paste0(with_code$code, ".png")))))
 
+diatom_code_abbr_mapping <- c(
+  # the codes map to themselves
+  stats::setNames(with_code$code, toupper(with_code$code)),
+  # scientific names (upper case, "_" instead of spaces) map to the codes
+  stats::setNames(with_code$code, toupper(gsub("\\s+", "_", trimws(with_code$species))))
+)
 
+stopifnot(!anyDuplicated(names(diatom_code_abbr_mapping)))
+
+usethis::use_data(diatom_code_abbr_mapping, overwrite = TRUE)

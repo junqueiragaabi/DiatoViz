@@ -4,9 +4,9 @@
 \name{DiatoViz-package}
 \alias{DiatoViz-package}
 \alias{GeomDIATOM}
-\title{DiatoViz: DiatoViz provides templates for plotting in R}
+\title{DiatoViz: Diatom Silhouettes in 'ggplot2'}
 \format{
-An object of class \code{GeomDIATOM} (inherits from \code{Geom}, \code{ggproto}, \code{gg}) of length 5.
+An object of class \code{GeomDIATOM} (inherits from \code{GeomFromPath}, \code{Geom}, \code{ggproto}, \code{gg}) of length 3.
 }
 \usage{
 GeomDIATOM
@@ -14,12 +14,14 @@ GeomDIATOM
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-DiatoViz provides silhouettes of diatoms to be plotted in graphs in R. The use can be made either by the scientific name or by the OMNIDIA code.
+Provides silhouettes of diatoms to be plotted in 'ggplot2' graphs, either as a geom or as axis labels. Diatoms are identified by their OMNIDIA code or by their scientific name.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://junqueiragaabi.github.io/DiatoViz/}
+  \item \url{https://github.com/junqueiragaabi/DiatoViz}
+  \item Report bugs at \url{https://github.com/junqueiragaabi/DiatoViz/issues}
 }
 
 }

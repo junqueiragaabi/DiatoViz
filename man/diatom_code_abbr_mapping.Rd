@@ -3,24 +3,24 @@
 \docType{data}
 \name{diatom_code_abbr_mapping}
 \alias{diatom_code_abbr_mapping}
-\title{Alternate diatom code mapping}
+\title{Alternate Diatom Code Mapping}
 \format{
 A named character vector
 \describe{
 \item{name attribute}{The "alternate" name.}
-\item{value attribute}{The "correct" name.}
+\item{value attribute}{The "correct" OMNIDIA code.}
 }
 }
 \usage{
 diatom_code_abbr_mapping
 }
 \description{
-A named character vector mapping common alternate diatoms codes.
+A named character vector mapping alternate diatom identifiers to their
+OMNIDIA code. Names are upper case OMNIDIA codes and upper case scientific
+names (with underscores instead of spaces); values are the OMNIDIA codes.
 }
 \examples{
-\donttest{
 diatom_code_abbr_mapping[c("CPLA", "ALTG", "CAFF")]
-}
 
 }
 \keyword{datasets}

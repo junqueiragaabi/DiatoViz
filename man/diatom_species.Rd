@@ -3,14 +3,23 @@
 \docType{data}
 \name{diatom_species}
 \alias{diatom_species}
-\title{Diatoms information}
+\title{Diatom Species}
 \format{
-data frame containing 145 rows and 3 columns
+A data frame with 145 rows and 3 columns:
+\describe{
+\item{species}{Scientific name, genus and epithet separated by \code{"_"}.}
+\item{code}{OMNIDIA code. Empty (\code{""}) if the package has no silhouette for the species.}
+\item{Genus}{Genus name.}
+}
 }
 \usage{
 diatom_species
 }
 \description{
-This is a data for diatoms species
+Diatom species, their genus and, where a silhouette is available, their
+OMNIDIA code.
+}
+\examples{
+head(diatom_species)
 }
 \keyword{datasets}

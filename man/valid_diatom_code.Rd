@@ -2,13 +2,17 @@
 % Please edit documentation in R/utils.R
 \name{valid_diatom_code}
 \alias{valid_diatom_code}
-\title{Output diatoms codes}
+\title{Output Valid Diatom Codes}
 \usage{
 valid_diatom_code()
 }
 \value{
-A vector of type \code{"character"}.
+A sorted vector of type \code{"character"}.
 }
 \description{
-The abbreviations used in this function are the same as those used by the omnidia software
+The codes are the abbreviations used by the OMNIDIA software.
+}
+\examples{
+# List valid diatom codes
+valid_diatom_code()
 }

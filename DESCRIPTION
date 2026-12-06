@@ -1,31 +1,31 @@
 Package: DiatoViz
-Title: DiatoViz provides templates for plotting in R
-Version: 0.0.1
-Date: 2024
+Title: Diatom Silhouettes in 'ggplot2'
+Version: 0.0.2
 Authors@R: c(
     person("Gabriela", "Junqueira", , "mgjn.junqueira@gmail.com", role = c("cre", "aut")),
     person("Bruno", "Mioto", , "brunomioto97@gmail.com", role = "aut"),
-    person("Carlos E.", "Wetzel", ,"carlos.wetzel@list.lu" , role = "aut")
-    )
-Description: DiatoViz provides silhouettes of diatoms to be plotted in graphs in R. The use can be made either by the scientific name or by the OMNIDIA code.
+    person("Carlos E.", "Wetzel", , "carlos.wetzel@list.lu", role = "aut")
+  )
+Description: Provides silhouettes of diatoms to be plotted in 'ggplot2'
+    graphs, either as a geom or as axis labels. Diatoms are identified by
+    their OMNIDIA code or by their scientific name.
 License: MIT + file LICENSE
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+URL: https://junqueiragaabi.github.io/DiatoViz/,
+    https://github.com/junqueiragaabi/DiatoViz
+BugReports: https://github.com/junqueiragaabi/DiatoViz/issues
 Depends:
     R (>= 4.1.0)
 Imports:
     cli (>= 3.0.0),
-    ggpath (>= 1.0.1),
-    ggplot2 (>= 3.3.0),
-    glue,
-    grid,
-    magick (>= 2.7.3),
-    lifecycle,
-    rlang (>= 0.4.11),
-    purrr
+    ggpath (>= 1.1.0),
+    ggplot2 (>= 4.0.0),
+    S7 (>= 0.2.0),
+    utils
 Suggests:
-    testthat (>= 3.0.0),
-    vdiffr
+    testthat (>= 3.0.0)
+Config/Needs/website: rmarkdown, tidyverse
+Config/testthat/edition: 3
+Encoding: UTF-8
 LazyData: true
-URL: https://junqueiragaabi.github.io/DiatoViz/
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3

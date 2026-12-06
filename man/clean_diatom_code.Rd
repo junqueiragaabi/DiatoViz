@@ -2,22 +2,29 @@
 % Please edit documentation in R/utils.R
 \name{clean_diatom_code}
 \alias{clean_diatom_code}
-\title{Standardize diatoms code}
+\title{Standardize Diatom Codes}
 \usage{
 clean_diatom_code(code, keep_non_matches = TRUE)
 }
 \arguments{
-\item{code}{a character vector of abbreviations}
+\item{code}{a character vector of diatom codes or scientific names}
 
 \item{keep_non_matches}{If \code{TRUE} (the default) an element of \code{code} that can't
 be matched to any of the internal mapping vectors will be kept as is. Otherwise
 it will be replaced with \code{NA}.}
 }
 \value{
-A character vector with the length of \code{code} and cleaned the diatoms code
+A character vector with the length of \code{code} and cleaned diatom codes
 if they are included in \code{\link{diatom_code_abbr_mapping}}.
 Non matches may be replaced with \code{NA} (depending on the value of \code{keep_non_matches}).
+Set \code{options(DiatoViz.verbose = FALSE)} to silence the warning about non matches.
 }
 \description{
-This function standardizes diatoms code.
+This function standardizes diatom codes. It accepts OMNIDIA codes in any
+case (e.g. \code{"cpla"}) as well as scientific names written with spaces or
+underscores (e.g. \code{"Cocconeis placentula"} or \code{"Cocconeis_placentula"}).
+}
+\examples{
+clean_diatom_code(c("cpla", "Cocconeis placentula", "XXXX"))
+clean_diatom_code(c("cpla", "XXXX"), keep_non_matches = FALSE)
 }

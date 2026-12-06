@@ -2,12 +2,7 @@
 
 export(GeomDIATOM)
 export(clean_diatom_code)
+export(element_diatom_code)
 export(geom_diatom_code)
 export(valid_diatom_code)
-import(cli)
-import(ggpath)
-import(grid)
-import(rlang)
 importFrom(ggplot2,element_grob)
-importFrom(glue,glue)
-importFrom(lifecycle,deprecated)

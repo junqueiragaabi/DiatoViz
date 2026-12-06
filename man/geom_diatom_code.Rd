@@ -2,7 +2,7 @@
 % Please edit documentation in R/geom_diatom_code.R
 \name{geom_diatom_code}
 \alias{geom_diatom_code}
-\title{ggplot2 Layer for visualizing the silhouettes of diatoms.}
+\title{ggplot2 Layer for Visualizing Diatom Silhouettes}
 \usage{
 geom_diatom_code(
   mapping = NULL,
@@ -38,7 +38,7 @@ from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
 \item{stat}{The statistical transformation to use on the data for this layer.
 When using a \verb{geom_*()} function to construct a layer, the \code{stat}
-argument can be used the override the default coupling between geoms and
+argument can be used to override the default coupling between geoms and
 stats. The \code{stat} argument accepts the following:
 \itemize{
 \item A \code{Stat} ggproto subclass, for example \code{StatCount}.
@@ -73,12 +73,14 @@ a warning. If \code{TRUE}, missing values are silently removed.}
 \code{NA}, the default, includes if any aesthetics are mapped.
 \code{FALSE} never includes, and \code{TRUE} always includes.
 It can also be a named logical vector to finely select the aesthetics to
-display.}
+display. To include legend keys for all levels, even
+when no data exists, use \code{TRUE}.  If \code{NA}, all levels are shown in legend,
+but unobserved levels are omitted.}
 
 \item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
 rather than combining with them. This is most useful for helper functions
 that define both data and aesthetics and shouldn't inherit behaviour from
-the default plot specification, e.g. \code{\link[ggplot2:borders]{borders()}}.}
+the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
 }
 \value{
 A ggplot2 layer (\code{\link[ggplot2:layer]{ggplot2::layer()}}) that can be added to a plot
@@ -86,7 +88,9 @@ created with \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}}.
 }
 \description{
 This geom is used to plot silhouettes of diatoms instead
-of points in a ggplot. It requires x, y aesthetics as well as a valid diatoms code. The latter can be checked with \code{\link[=valid_diatom_code]{valid_diatom_code()}}.
+of points in a ggplot. It requires x, y aesthetics as well as a valid
+diatom code (OMNIDIA) or scientific name. Valid codes can be checked with
+\code{\link[=valid_diatom_code]{valid_diatom_code()}}.
 }
 \section{Aesthetics}{
 
@@ -94,7 +98,10 @@ of points in a ggplot. It requires x, y aesthetics as well as a valid diatoms co
 \describe{
 \item{\strong{x}}{ - The x-coordinate.}
 \item{\strong{y}}{ - The y-coordinate.}
-\item{\strong{diatom_code}}{ - The diatoms codes. Should be one of \code{\link[=valid_diatom_code]{valid_diatom_code()}}. The function tries to clean diatom codes internally by calling \code{\link[=clean_diatom_code]{clean_diatom_code()}}.}
+\item{\strong{diatom_code}}{ - The OMNIDIA diatom code (e.g. \code{"CPLA"}) or the
+scientific name (e.g. \code{"Cocconeis placentula"}). Should be one of
+\code{\link[=valid_diatom_code]{valid_diatom_code()}} or \code{\link{diatom_species}}\verb{$species}. The function
+cleans the input internally by calling \code{\link[=clean_diatom_code]{clean_diatom_code()}}.}
 \item{\code{alpha = NULL}}{ - The alpha channel, i.e. transparency level, as a numerical value between 0 and 1.}
 \item{\code{colour = NULL}}{ - The image will be colorized with this colour. Use the special character \code{"b/w"} to set it to black and white. For more information on valid colour names in ggplot2 see \url{https://ggplot2.tidyverse.org/articles/ggplot2-specs.html?q=colour#colour-and-fill}}
 \item{\code{angle = 0}}{ - The angle of the image as a numerical value between 0° and 360°.}
@@ -111,3 +118,52 @@ A typical size is \code{height = 0.1} (see below examples).}
 }
 }
 
+\examples{
+\donttest{
+library(DiatoViz)
+library(ggplot2)
+
+codes <- valid_diatom_code()
+
+df <- data.frame(
+  a = rep(1:5, 2),
+  b = sort(rep(1:2, 5), decreasing = TRUE),
+  species = codes[1:10]
+)
+
+# keep alpha == 1 for all diatoms including a "C"
+matches <- grepl("C", codes[1:10])
+df$alpha <- ifelse(matches, 1, 0.2)
+# also set a custom colour for the non "C" diatoms
+df$colour <- ifelse(matches, NA, "gray")
+
+# scatterplot of silhouettes
+ggplot(df, aes(x = a, y = b)) +
+  geom_diatom_code(aes(diatom_code = species), height = 0.25) +
+  geom_label(aes(label = species), nudge_y = -0.35, alpha = 0.5) +
+  theme_void()
+
+# scientific names work as well
+ggplot(data.frame(x = 1:2, y = 1, sp = c("Cocconeis placentula", "Amphora_veneta"))) +
+  geom_diatom_code(aes(x = x, y = y, diatom_code = sp), height = 0.4) +
+  theme_void()
+
+# apply alpha and colour via aesthetics from inside the dataset `df`
+# please note that you have to add scale_alpha_identity() as well as
+# scale_color_identity() to use the alpha and colour values in your dataset!
+ggplot(df, aes(x = a, y = b)) +
+  geom_diatom_code(aes(diatom_code = species, alpha = alpha, colour = colour), height = 0.25) +
+  geom_label(aes(label = species), nudge_y = -0.35, alpha = 0.5) +
+  scale_alpha_identity() +
+  scale_color_identity() +
+  theme_void()
+
+# black and white silhouettes
+ggplot(df, aes(x = a, y = b)) +
+  geom_diatom_code(aes(diatom_code = species), height = 0.25, colour = "b/w") +
+  theme_void()
+}
+}
+\seealso{
+\code{\link[=element_diatom_code]{element_diatom_code()}} to replace axis labels with silhouettes.
+}

@@ -32,11 +32,12 @@ remotes::install_github("junqueiragaabi/DiatoViz")
 
 ## How does it work?
 
-To use Diatoviz, your species list must be formatted with the specific
-abbreviations provided by the [**Omnidia**](https://omnidia.fr/en/)
-software. The main function `geom_diatom_code()` geometry draws diatom
-species shapes. Here you can see some the current available diatoms to
-plot.
+Diatoms are identified by the abbreviations of the
+[**Omnidia**](https://omnidia.fr/en/) software (see
+`valid_diatom_code()`) or by their scientific name
+(e.g. `"Cocconeis placentula"`, see `diatom_species`). The main function
+`geom_diatom_code()` draws diatom species shapes. Here you can see some
+of the diatoms currently available to plot.
 
 ``` r
 library(tidyverse)
@@ -59,6 +60,23 @@ ggplot(df_example, aes(x = a, y = b)) +
 ```
 
 <img src="man/figures/README-plot-1.png" width="100%" />
+
+Silhouettes can also replace axis labels with the theme element
+`element_diatom_code()`:
+
+``` r
+df_abundance <- data.frame(
+  species = c("ALTG", "AVEN", "CPLA", "GPAR", "NLAN"),
+  abundance = c(12, 30, 5, 18, 22)
+)
+
+ggplot(df_abundance, aes(x = species, y = abundance)) +
+  geom_col(width = 0.6, fill = "#5b8e7d") +
+  theme_minimal() +
+  theme(axis.text.x = element_diatom_code(size = 1))
+```
+
+<img src="man/figures/README-axis-1.png" width="100%" />
 
 ## :orange_heart: Contribution
 
