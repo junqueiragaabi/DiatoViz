@@ -1,0 +1,151 @@
+---
+title: "Get Started with DiatoViz"
+author: "Gabriela Junqueira, Bruno Mioto & Carlos E. Wetzel"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get Started with DiatoViz}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  out.width = "100%",
+  dpi = 300,
+  fig.width = 7,
+  fig.height = 5
+)
+```
+
+`DiatoViz` adds diatom silhouettes to `ggplot2` graphs. You can use them in
+place of points with `geom_diatom_code()`, or in place of axis labels with
+`element_diatom_code()`.
+
+# Install the package
+
+You can install the development version of `DiatoViz` from GitHub:
+
+```{r, eval = FALSE}
+if (!require("pak")) install.packages("pak")
+pak::pak("junqueiragaabi/DiatoViz")
+```
+
+# Common usage
+
+Let's look at a few common ways to use `DiatoViz`. First, we load the
+packages.
+
+```{r setup, message = FALSE, warning = FALSE}
+library(DiatoViz)
+library(ggplot2)
+library(dplyr)
+```
+
+## Which diatoms are available?
+
+Each silhouette has an [OMNIDIA](https://omnidia.fr/en/) code.
+`valid_diatom_code()` lists all of them:
+
+```{r}
+valid_diatom_code()
+```
+
+You don't need to remember the codes: `clean_diatom_code()`, which every
+`DiatoViz` function calls internally, also understands scientific names, in
+any letter case and with spaces or underscores.
+
+```{r}
+clean_diatom_code(c("CPLA", "cpla", "Cocconeis placentula", "Cocconeis_placentula"))
+```
+
+## The data
+
+For this tutorial we use a small dataset taken from the
+[World Register of Marine Species (WoRMS)](https://www.marinespecies.org).
+It holds taxonomic information on every diatom that has a silhouette in
+`DiatoViz`. We built it with the [worrms](https://docs.ropensci.org/worrms/)
+package. The simplified version below looks up one species:
+
+```{r, eval = FALSE}
+# install.packages("worrms")
+worrms::wm_records_names("Cocconeis placentula", marine_only = FALSE)
+```
+
+The full script, `get_worms_data.R`, is in the package's GitHub repository.
+It looks up all species in `diatom_species` at once and saves the result as a
+CSV file. You can
+[download the CSV](https://raw.githubusercontent.com/junqueiragaabi/DiatoViz/main/vignettes/articles/diatom_worms.csv)
+to follow along:
+
+```{r}
+diatoms <- read.csv("diatom_worms.csv")
+
+glimpse(diatoms)
+```
+
+Every row is one species. The columns we use are:
+
+- `code`: the OMNIDIA code,
+- `species`: the scientific name,
+- `year`: the year the name was published (from its `authority`),
+- `genus` and `order`: the genus and the taxonomic order in WoRMS.
+
+## Silhouettes as axis labels
+
+`element_diatom_code()` turns axis labels that hold diatom codes into
+silhouettes. Here is the oldest species name in each order, ordered by age:
+
+```{r}
+oldest <- diatoms |>
+  group_by(order) |>
+  slice_min(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  mutate(age = as.integer(format(Sys.Date(), "%Y")) - year)
+
+ggplot(oldest, aes(x = reorder(code, -age), y = age)) +
+  geom_col(width = 0.6, fill = "#5b8e7d") +
+  labs(
+    title = "The oldest species name in each diatom order",
+    y = "Age of the name (years)",
+    caption = "Data: WoRMS (marinespecies.org)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold"),
+    plot.title.position = "plot",
+    axis.title.x = element_blank(),
+    # this line replaces the diatom codes with their silhouettes
+    axis.text.x = element_diatom_code(size = 0.8)
+  )
+```
+
+## Scientific names work too
+
+`geom_diatom_code()` draws a silhouette at each point, in place of a point.
+It needs the `diatom_code` aesthetic, and `height` sets the size of the
+silhouettes as a fraction of the panel. You can pass scientific names instead
+of codes. Here are all *Gomphonema* species in `DiatoViz`, drawn from their
+names:
+
+```{r, fig.height = 2.8}
+gomphonema <- diatoms |>
+  filter(genus == "Gomphonema") |>
+  mutate(
+    x = row_number(),
+    label = sub("Gomphonema", "G.", species)
+  )
+
+ggplot(gomphonema, aes(x = x, y = 1)) +
+  geom_diatom_code(aes(diatom_code = species), height = 0.6) +
+  geom_text(aes(label = label), y = 0.55, size = 2.6, fontface = "italic") +
+  scale_x_continuous(expand = expansion(add = 0.6)) +
+  scale_y_continuous(limits = c(0.45, 1.45)) +
+  theme_void()
+```
+
+# Data source
+
+WoRMS Editorial Board (`r format(Sys.Date(), "%Y")`). World Register of Marine
+Species. Available from <https://www.marinespecies.org>. doi:10.14284/170.

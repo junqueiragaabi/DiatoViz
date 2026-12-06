@@ -1,0 +1,90 @@
+"code","species","aphia_id","status","accepted_name","authority","year","genus","family","order","is_marine","is_brackish","is_freshwater"
+"ALTG","Achnanthes lanceolata",149385,"unassessed",NA,"(Brébisson ex Kützing) Grunow, 1880",1880,"Achnanthes","Achnanthaceae","Achnanthales",FALSE,FALSE,TRUE
+"AVEN","Amphora veneta",149532,"unaccepted","Amphora veneta f. veneta","Kützing, 1844",1844,"Amphora","Catenulaceae","Thalassiophysales",FALSE,TRUE,TRUE
+"BPAX","Bacillaria paxillifera",558243,"unassessed",NA,"(O.F.Müller) T.Marsson, 1901",1901,"Bacillaria","Bacillariaceae","Bacillariales",TRUE,FALSE,TRUE
+"BRUT","Berkeleya rutilans",156955,"unassessed",NA,"(Trentepohl ex Roth) Grunow, 1880",1880,"Berkeleya","Berkeleyaceae","Naviculales",TRUE,FALSE,FALSE
+"BVIT","Brachysira vitrea",157068,"unassessed",NA,"(Grunow) R.Ross, 1986",1986,"Brachysira","Brachysiraceae","Naviculales",FALSE,FALSE,TRUE
+"CAMP","Caloneis amphisbaena",149489,"accepted","Caloneis amphisbaena","(Bory de Saint Vincent) Cleve, 1894",1894,"Caloneis","Naviculaceae","Naviculales",TRUE,TRUE,TRUE
+"CBAC","Caloneis bacillum",163775,"accepted","Caloneis bacillum","(Grunow) Cleve, 1894",1894,"Caloneis","Naviculaceae","Naviculales",TRUE,TRUE,TRUE
+"CSIL","Caloneis silicula",149492,"accepted","Caloneis silicula","(Ehrenberg) Cleve, 1894",1894,"Caloneis","Naviculaceae","Naviculales",FALSE,FALSE,TRUE
+"CJAR","Cavinula jaernefeltii",609750,"unassessed",NA,"(Hustedt) D.G.Mann & A.J.Stickle, 1990",1990,"Cavinula","Cavinulaceae","Naviculales",FALSE,FALSE,TRUE
+"CNTH","Cocconeis neothumensis",163868,"unassessed",NA,"Krammer, 1991",1991,"Cocconeis","Cocconeidaceae","Achnanthales",TRUE,FALSE,TRUE
+"CPED","Cocconeis pediculus",149377,"accepted","Cocconeis pediculus","Ehrenberg, 1838",1838,"Cocconeis","Cocconeidaceae","Achnanthales",FALSE,FALSE,TRUE
+"CPLA","Cocconeis placentula",148990,"accepted","Cocconeis placentula","Ehrenberg, 1838",1838,"Cocconeis","Cocconeidaceae","Achnanthales",TRUE,FALSE,TRUE
+"CRCU","Craticula cuspidata",163907,"unassessed",NA,"(Kutzing) D.G.Mann, 1990",1990,"Craticula","Stauroneidaceae","Naviculales",FALSE,FALSE,TRUE
+"CTPU","Ctenophora pulchella",961829,"unassessed",NA,"Brébisson manuscript vide De Toni, 1892",1892,"Ctenophora","Fragilariaceae","Fragilariales",FALSE,FALSE,FALSE
+"CSOL","Cymatopleura solea",149008,"unassessed",NA,"(Brébisson) W.Smith, 1851",1851,"Cymatopleura","Surirellaceae","Surirellales",FALSE,FALSE,TRUE
+"CAFF","Cymbella affinis",149547,"accepted","Cymbella affinis","Kützing, 1844",1844,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"CCIS","Cymbella cistula",965383,"unassessed",NA,"Schmidt in Schmidt et al., 1875",1875,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,FALSE
+"CCYM","Cymbella cymbiformis",149548,"unassessed",NA,"C.Agardh, 1830",1830,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"CHEL","Cymbella helvetica",163973,"unassessed",NA,"Kützing, 1844",1844,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"CHUS","Cymbella hustedtii",163974,"unassessed",NA,"Krasske, 1923",1923,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"CLAE","Cymbella laevis",179745,"unassessed",NA,"Nägeli, 1863",1863,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"CPRX","Cymbella proxima",610403,"accepted","Cymbella proxima","Reimer, 1975",1975,"Cymbella","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"DTEN","Denticula tenuis",179796,"unassessed",NA,"Kützing, 1844",1844,"Denticula","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"DMES","Diatoma mesodon",163997,"unassessed",NA,"(Ehrenberg) Kützing, 1844",1844,"Diatoma","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"DMON","Diatoma moniliformis",164000,"accepted","Diatoma moniliformis","Kützing, 1833",1833,"Diatoma","Fragilariaceae","Fragilariales",TRUE,FALSE,TRUE
+"DTEL","Diatoma tenuis",149014,"accepted","Diatoma tenuis","C.Agardh, 1812",1812,"Diatoma","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"DOVA","Diploneis ovalis",149405,"unassessed",NA,"(Hilse) Cleve, 1891",1891,"Diploneis","Diploneidaceae","Naviculales",TRUE,TRUE,TRUE
+"ELBV","Encyonema lange-bertalotii",617542,"unassessed",NA,"Krammer, 1997",1997,"Encyonema","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"ENMI","Encyonema minutum",172265,"unassessed",NA,"(Hilse) D.G.Mann, 1990",1990,"Encyonema","Cymbellaceae","Cymbellales",TRUE,FALSE,TRUE
+"ENNG","Encyonema neogracile",617556,"unassessed",NA,"Krammer, 1997",1997,"Encyonema","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"ESLE","Encyonema silesiacum",172273,"unassessed",NA,"(Bleisch) D.G.Mann, 1990",1990,"Encyonema","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"ESOR","Epithemia sorex",149564,"unassessed",NA,"Kützing, 1844",1844,"Epithemia","Rhopalodiaceae","Rhopalodiales",FALSE,FALSE,TRUE
+"EBLU","Eunotia bilunaris",172305,"unassessed",NA,"(Ehrenberg) Schaarschmidt, 1880",1880,"Eunotia","Eunotiaceae","Eunotiales",FALSE,FALSE,TRUE
+"EEXI","Eunotia exigua",180063,"unassessed",NA,"(Brébisson ex Kützing) Rabenhorst, 1864",1864,"Eunotia","Eunotiaceae","Eunotiales",FALSE,FALSE,TRUE
+"EINC","Eunotia incisa",156555,"unassessed",NA,"W.Smith ex W.Gregory, 1854",1854,"Eunotia","Eunotiaceae","Eunotiales",FALSE,FALSE,TRUE
+"EPEC","Eunotia pectinalis",156557,"unassessed",NA,"(Kützing) Rabenhorst, 1864",1864,"Eunotia","Eunotiaceae","Eunotiales",FALSE,FALSE,TRUE
+"FVAU","Fragilaria vaucheriae",172405,"unaccepted","Exilaria vaucheriae","(Kützing) J.B.Petersen, 1938",1938,"Fragilaria","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"FRHO","Frustulia rhomboides",172442,"unassessed",NA,"(Ehrenberg) De Toni, 1891",1891,"Frustulia","Amphipleuraceae","Naviculales",TRUE,FALSE,TRUE
+"FVUL","Frustulia vulgaris",156948,"accepted","Frustulia vulgaris","(Thwaites) De Toni, 1891",1891,"Frustulia","Amphipleuraceae","Naviculales",FALSE,FALSE,TRUE
+"GACU","Gomphonema acuminatum",149554,"accepted","Gomphonema acuminatum","Ehrenberg, 1832",1832,"Gomphonema","Gomphonemataceae","Cymbellales",TRUE,FALSE,TRUE
+"GAUG","Gomphonema augur",149556,"accepted","Gomphonema augur","Ehrenberg, 1840",1840,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GCLA","Gomphonema clavatum",176099,"accepted","Gomphonema clavatum","Ehrenberg, 1832",1832,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GGRA","Gomphonema gracile",149560,"unassessed",NA,"Ehrenberg, 1838",1838,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GMIN","Gomphonema minutum",180282,"accepted","Gomphonema minutum","(C.Agardh) C.Agardh, 1831",1831,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GOLI","Gomphonema olivaceum",656207,"accepted","Gomphonema olivaceum","(Lyngbye) Desmazières, 1825",1825,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GPAR","Gomphonema parvulum",149557,"accepted","Gomphonema parvulum","(Kützing) Kützing, 1849",1849,"Gomphonema","Gomphonemataceae","Cymbellales",TRUE,FALSE,TRUE
+"GTRU","Gomphonema truncatum",176172,"accepted","Gomphonema truncatum","Ehrenberg, 1832",1832,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GVEN","Gomphonema ventricosum",180305,"accepted","Gomphonema ventricosum","Gregory, 1856",1856,"Gomphonema","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"GYAC","Gyrosigma acuminatum",149035,"accepted","Gyrosigma acuminatum","(Kützing) Rabenhorst, 1853",1853,"Gyrosigma","Pleurosigmataceae","Naviculales",FALSE,FALSE,TRUE
+"HARC","Hannaea arcus",180342,"accepted","Hannaea arcus","(Ehrenberg) R.M.Patrick in Patrick & Reimer, 1966",1966,"Hannaea","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"LNIV","Luticola nivalis",172649,"unassessed",NA,"(Ehrenberg) D.G.Mann, 1990",1990,"Luticola","Diadesmidaceae","Naviculales",FALSE,FALSE,TRUE
+"LVEN","Luticola ventricosa",610491,"unassessed",NA,"(Kützing) D.G.Mann, 1990",1990,"Luticola","Diadesmidaceae","Naviculales",FALSE,FALSE,TRUE
+"MCIR","Meridion circulare",149346,"accepted","Meridion circulare","(Greville) C.Agardh, 1831",1831,"Meridion","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"NCTE","Navicula cryptotenella",172711,"unassessed",NA,"Lange-Bertalot, 1985",1985,"Navicula","Naviculaceae","Naviculales",FALSE,FALSE,TRUE
+"NDIG","Navicula digitoradiata",149459,"accepted","Navicula digitoradiata","(Gregory) Ralfs, 1861",1861,"Navicula","Naviculaceae","Naviculales",TRUE,FALSE,TRUE
+"NLAN","Navicula lanceolata",149466,"unassessed",NA,"Ehrenberg, 1838",1838,"Navicula","Naviculaceae","Naviculales",TRUE,TRUE,TRUE
+"NMEN","Navicula menisculus",966695,"unassessed",NA,"sensu Pantocsek, 1902",1902,"Navicula","Naviculaceae","Naviculales",FALSE,FALSE,FALSE
+"NRAD","Navicula radiosa",149453,"accepted","Navicula radiosa","Kützing, 1844",1844,"Navicula","Naviculaceae","Naviculales",TRUE,FALSE,TRUE
+"NRHY","Navicula rhynchocephala",149444,"accepted","Navicula rhynchocephala","Kützing, 1844",1844,"Navicula","Naviculaceae","Naviculales",TRUE,FALSE,TRUE
+"NTPT","Navicula tripunctata",149204,"unassessed",NA,"(O.F.Müller) Bory de Saint-Vincent, 1822",1822,"Navicula","Naviculaceae","Naviculales",TRUE,FALSE,TRUE
+"NVIR","Navicula viridula",661256,"accepted","Navicula viridula","(Kützing) Ehrenberg, 1836",1836,"Navicula","Naviculaceae","Naviculales",FALSE,FALSE,TRUE
+"NBRE","Nitzschia brevissima",418190,"unassessed",NA,"Grunow, 1880",1880,"Nitzschia","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"NDIS","Nitzschia dissipata",149212,"unassessed",NA,"(Kützing) Rabenhorst, 1860",1860,"Nitzschia","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"NHAN","Nitzschia hantzschiana",175410,"unassessed",NA,"Rabenhorst, 1860",1860,"Nitzschia","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"NLIN","Nitzschia linearis",149594,"accepted","Nitzschia linearis","W.Smith, 1853",1853,"Nitzschia","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"NREC","Nitzschia recta",149595,"accepted","Nitzschia recta","Hantzsch ex Rabenhorst, 1862",1862,"Nitzschia","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE
+"PFIB","Peronia fibula",699373,"accepted","Peronia fibula","(Brébisson ex Kützing) R.Ross, 1956",1956,"Peronia","Peroniaceae","Eunotiales",FALSE,FALSE,TRUE
+"PMES","Pinnularia mesolepta",149474,"accepted","Pinnularia mesolepta","(Ehrenberg) W.Smith, 1853",1853,"Pinnularia","Pinnulariaceae","Naviculales",FALSE,FALSE,TRUE
+"PMIC","Pinnularia microstauron",149475,"accepted","Pinnularia microstauron","(Ehrenberg) Cleve, 1891",1891,"Pinnularia","Pinnulariaceae","Naviculales",FALSE,FALSE,TRUE
+"POBS","Pinnularia obscura",609940,"accepted","Pinnularia obscura","Krasske, 1932",1932,"Pinnularia","Pinnulariaceae","Naviculales",FALSE,FALSE,TRUE
+"PSCA","Pinnularia subcapitata",175654,"accepted","Pinnularia subcapitata","W.Gregory, 1856",1856,"Pinnularia","Pinnulariaceae","Naviculales",FALSE,FALSE,TRUE
+"PCLT","Placoneis clementis",175668,"accepted","Placoneis clementis","(Grunow) E.J.Cox, 1987",1987,"Placoneis","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"PELG","Placoneis elginensis",175671,"unassessed",NA,"(Gregory) E.J.Cox, 1988",1988,"Placoneis","Cymbellaceae","Cymbellales",FALSE,FALSE,TRUE
+"PSBR","Pseudostaurosira brevistriata",175757,"accepted","Pseudostaurosira brevistriata","(Grunow) D.M.Williams & Round, 1987",1987,"Pseudostaurosira","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"RSIN","Reimeria sinuata",175783,"accepted","Reimeria sinuata","(Gregory) Kociolek & Stoermer, 1987",1987,"Reimeria","Gomphonemataceae","Cymbellales",FALSE,FALSE,TRUE
+"RABB","Rhoicosphenia abbreviata",175794,"accepted","Rhoicosphenia abbreviata","(C.Agardh) Lange-Bertalot, 1980",1980,"Rhoicosphenia","Rhoicospheniaceae","Cymbellales",TRUE,FALSE,FALSE
+"RGIB","Rhopalodia gibba",149566,"accepted","Rhopalodia gibba","(Ehrenberg) Otto Müller, 1895",1895,"Rhopalodia","Rhopalodiaceae","Rhopalodiales",TRUE,FALSE,TRUE
+"SEBA","Sellaphora bacillum",175869,"unassessed",NA,"(Ehrenberg) D.G.Mann, 1989",1989,"Sellaphora","Sellaphoraceae","Naviculales",FALSE,FALSE,TRUE
+"SPUP","Sellaphora pupula",157079,"accepted","Sellaphora pupula","(Kützing) Mereschkovsky, 1902",1902,"Sellaphora","Sellaphoraceae","Naviculales",FALSE,FALSE,TRUE
+"SGRL","Stauroneis gracilior",613782,"unassessed",NA,"Reichardt, 1995",1995,"Stauroneis","Stauroneidaceae","Naviculales",FALSE,FALSE,FALSE
+"SSMI","Stauroneis smithii",149417,"accepted","Stauroneis smithii","Grunow, 1860",1860,"Stauroneis","Stauroneidaceae","Naviculales",FALSE,FALSE,TRUE
+"SCON","Staurosira construens",175929,"unaccepted","Fragilaria construens","Ehrenberg, 1843",1843,"Staurosira","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"SLEP","Staurosirella leptostauron",175953,"unassessed",NA,"(Ehrenberg) D.M.Williams & Round, 1987",1987,"Staurosirella","Fragilariaceae","Fragilariales",FALSE,FALSE,TRUE
+"SPIN","Staurosirella pinnata",175961,"accepted","Staurosirella pinnata","(Ehrenberg) D.M.Williams & Round, 1987",1987,"Staurosirella","Fragilariaceae","Fragilariales",TRUE,FALSE,TRUE
+"SHAN","Stephanodiscus hantzschii",149080,"unassessed",NA,"Grunow, 1880",1880,"Stephanodiscus","Stephanodiscaceae","Thalassiosirales",FALSE,FALSE,TRUE
+"SBRE","Surirella brebissonii",176039,"unassessed",NA,"Krammer & Lange-Bertalot, 1987",1987,"Surirella","Surirellaceae","Surirellales",FALSE,FALSE,TRUE
+"TFLO","Tabellaria flocculosa",157080,"accepted","Tabellaria flocculosa","(Roth) Kützing, 1844",1844,"Tabellaria","Tabellariaceae","Tabellariales",FALSE,FALSE,TRUE
+"TFAS","Tabularia fasciculata",157061,"accepted","Tabularia fasciculata","(C.Agardh) D.M.Williams & Round, 1986",1986,"Tabularia","Fragilariaceae","Fragilariales",TRUE,TRUE,TRUE
+"TAPI","Tryblionella apiculata",176393,"unassessed",NA,"Gregory, 1857",1857,"Tryblionella","Bacillariaceae","Bacillariales",FALSE,FALSE,TRUE

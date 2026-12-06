@@ -2,3 +2,11 @@ url: https://junqueiragaabi.github.io/DiatoViz/
 template:
   bootstrap: 5
 
+
+navbar:
+  structure:
+    left: [intro, reference]
+  components:
+    intro:
+      text: Get started
+      href: articles/DiatoViz.html
