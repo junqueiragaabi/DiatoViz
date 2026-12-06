@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/DiatoViz: DiatoViz.html
-last_built: 2026-12-06T16:07Z
+last_built: 2026-12-06T16:41Z
 urls:
   reference: https://junqueiragaabi.github.io/DiatoViz/reference
   article: https://junqueiragaabi.github.io/DiatoViz/articles
